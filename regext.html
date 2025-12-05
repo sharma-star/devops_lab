@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Event Example</title>
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+
+            if (name == "" || email == "") {
+                alert("Please fill in all fields");
+                return false;
+            } else {
+                alert("Form submitted successfully!");
+                return true;
+            }
+        }
+    </script>
+</head>
+<body>
+    <form onsubmit="return validateForm()">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"><br><br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
+
+Explanation:
+* HTML Form:
+   * We create a simple HTML form with two input fields: name and email.
+   * The onsubmit attribute is used to call the validateForm() function when the form is submitted.
+* JavaScript Function:
+   * The validateForm() function is defined to check if the name and email fields are empty.
+   * If either field is empty, an alert message is displayed, and the form submission is prevented by returning false.
+   * If both fields are filled, an alert message is displayed to confirm successful submission, and true is returned to allow form submission.
+Additional Form Events and Examples:
+* onchange event: Triggers when the value of an element changes.
+   <input type="text" id="myInput" onchange="myFunction()">
+
+<script>
+function myFunction() {
+    alert("Input value changed!");
+}
+</script>
+
+* onfocus and onblur events: Trigger when an element gains or loses focus.
+   <input type="text" id="myInput" onfocus="focusFunction()" onblur="blurFunction()">
+
+<script>
+function focusFunction() {
+    document.getElementById("myInput").style.backgroundColor = "yellow";
+}
+
+function blurFunction() {
+    document.getElementById("myInput").style.backgroundColor = "white";
+}
+</script>
+
+* onkeydown and onkeyup events: Trigger when a key is pressed or released.
+   <input type="text" id="myInput" onkeydown="keyDownFunction()" onkeyup="keyUpFunction()">
+
+<script>
+function keyDownFunction() {
+    alert("Key pressed!");
+}
+
+function keyUpFunction() {
+    alert("Key released!");
+}
+</script>
